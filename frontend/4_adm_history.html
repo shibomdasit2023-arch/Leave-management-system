@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - All Users History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 20px;
+      background: #f9f9f9;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    .filter-box {
+      margin: 15px auto;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      width: 85%;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    select,
+    input {
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 8px 15px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .pdf-btn {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .excel-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>All Users Leave History</h2>
+
+  <!-- FILTERS -->
+  <div class="filter-box">
+    <div>
+      <label>Status: </label>
+      <select id="filterStatus" onchange="renderAdminHistory()">
+        <option value="all">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div>
+      <label>Type: </label>
+      <select id="filterType" onchange="renderAdminHistory()">
+        <option value="all">All</option>
+        <option value="Sick Leave">Sick Leave</option>
+        <option value="Casual Leave">Casual Leave</option>
+        <option value="Earned Leave">Earned Leave</option>
+      </select>
+    </div>
+    <div>
+      <label>From: </label>
+      <input type="date" id="filterFrom" onchange="renderAdminHistory()">
+    </div>
+    <div>
+      <label>To: </label>
+      <input type="date" id="filterTo" onchange="renderAdminHistory()">
+    </div>
+  </div>
+
+  <!-- EXPORT BUTTONS -->
+  <button class="btn pdf-btn" onclick="downloadHistoryPDF()">Download PDF</button>
+  <button class="btn excel-btn" onclick="downloadHistoryExcel()">Download Excel</button>
+
+  <!-- TABLE -->
+  <table id="historyTable" border="1">
+    <tr>
+      <th>User</th>
+      <th>Type</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Status</th>
+    </tr>
+  </table>
+
+
+  <!-- External libs -->
+
+  <script src="script.js"></script>
+  <!--
+  <script>
+    // Filter function
+    function getFilteredHistory() {
+      const status = document.getElementById("filterStatus").value;
+      const type = document.getElementById("filterType").value;
+      const from = document.getElementById("filterFrom").value;
+      const to = document.getElementById("filterTo").value;
+
+      return leaveRequests.filter(r => {
+        let ok = true;
+        if (status !== "all" && r.status !== status) ok = false;
+        if (type !== "all" && r.type !== type) ok = false;
+        if (from && r.from < from) ok = false;
+        if (to && r.to > to) ok = false;
+        return ok;
+      });
+    }
+
+    // Render history
+    function renderAdminHistory() {
+      const table = document.getElementById("historyTable");
+      table.innerHTML = "";
+      getFilteredHistory().forEach(r => {
+        table.innerHTML += `
+          <tr>
+            <td>${r.user}</td>
+            <td>${r.id}</td>
+            <td>${r.type}</td>
+            <td>${r.from}</td>
+            <td>${r.to}</td>
+            <td>${r.reason}</td>
+            <td>${r.status}</td>
+          </tr>`;
+      });
+    }
+
+    // Export PDF
+    function downloadHistoryPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("All Users Leave History", 14, 15);
+      doc.autoTable({
+        head: [['User', 'ID', 'Type', 'From', 'To', 'Reason', 'Status']],
+        body: getFilteredHistory().map(r => [r.user, r.id, r.type, r.from, r.to, r.reason, r.status])
+      });
+      doc.save("All_Users_History.pdf");
+    }
+
+    // Export Excel
+    function downloadHistoryExcel() {
+      const data = getFilteredHistory().map(r => ({
+        User: r.user,
+        ID: r.id,
+        Type: r.type,
+        From: r.from,
+        To: r.to,
+        Reason: r.reason,
+        Status: r.status
+      }));
+      const worksheet = XLSX.utils.json_to_sheet(data);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "History");
+      XLSX.writeFile(workbook, "All_Users_History.xlsx");
+    }
+
+    window.onload = renderAdminHistory;
+  </script> -->
+</body>
+
+</html>
